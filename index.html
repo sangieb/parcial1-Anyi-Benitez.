@@ -4,73 +4,242 @@
 <head>
     <meta charset="UTF-8">
     <title>TechStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand">TechStore</a>
-
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <a class="navbar-brand fw-bold" href="#">TechStore</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
             </ul>
+        </div>
         </div>
     </nav>
 
-    <header class="container mt-4">
-        <h1>Bienvenidos a TechStore</h1>
-        <p id="descripcion">La mejor tienda de tecnología.</p>
-
+    <header class="container mt-4 text-center">
+        <h1 class="display-4 fw-bold">Bienvenidos a TechStore</h1>
+        <p id="descripcion" class="lead">La mejor tienda de tecnologia.</p>
+         <div class="d-flex justify-content-center gap-2 mt-3">
         <button class="btn btn-primary" onclick="cambiarTexto()">Cambiar texto</button>
-        <button class="btn btn-secondary" onclick="modoOscuro()">Modo oscuro</button>
+        <button class="btn btn-secondary" id="btnModo" onclick="toggleModo()">Modo oscuro</button>
+        </div>
     </header>
 
     <section class="container mt-5" id="productos">
+        <h2 class="mb-4">Productos</h2>
 
-        <h2>Productos</h2>
+    <h4 class="text-muted mb-3">Gaming</h4>
+    <div class="row g-4">
 
-        <div class="row">
-
-            <div class="col-md-4">
-                <img src="img/laptop.jpg" class="img-fluid">
-                <h4>Laptop Gamer</h4>
-                <p>Potente laptop para juegos</p>
-                <button class="btn btn-success" onclick="agregarCarrito()">Agregar</button>
-            </div>
-
-            <div class="col-md-4">
-                <img src="img/mouse.jpg" class="img-fluid">
-                <h4>Mouse Gamer</h4>
-                <p>Alta precisión</p>
-                <button class="btn btn-success" onclick="agregarCarrito()">Agregar</button>
-            </div>
-
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/laptop.avif" class="card-img-top" alt="Laptop Gamer">
+          <div class="card-body">
+            <h5 class="card-title">Laptop Gamer</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Laptop Gamer')">Agregar</button>
+          </div>
         </div>
+      </div>
+    
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/mouse.webp" class="card-img-top" alt="Mouse Gamer">
+          <div class="card-body">
+            <h5 class="card-title">Mouse Gamer</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Mouse Gamer')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/teclado.jpg" class="card-img-top" alt="Teclado">
+          <div class="card-body">
+            <h5 class="card-title">Teclado</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Teclado')">Agregar</button>
+          </div>
+        </div>
+    </div>
+
+    </div>
+
+    <h4 class="text-muted mt-5 mb-3">Audio</h4>
+    <div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/bocina.jpg" class="card-img-top" alt="Bocina">
+          <div class="card-body">
+            <h5 class="card-title">Bocina Portátil</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Bocina')">Agregar</button>
+          </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/microfono.jpg" class="card-img-top" alt="Microfono">
+          <div class="card-body">
+            <h5 class="card-title">Microfono USB</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Microfono')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+        <h4 class="text-muted mt-5 mb-3">Accesorios</h4>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/monitor.jpg" class="card-img-top" alt="Monitor">
+          <div class="card-body">
+            <h5 class="card-title">Monitor 24"</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Monitor')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/webcam.jpg" class="card-img-top" alt="Webcam">
+          <div class="card-body">
+            <h5 class="card-title">Webcam HD</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Webcam')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/hub.jpg" class="card-img-top" alt="Hub USB-C">
+          <div class="card-body">
+            <h5 class="card-title">Hub USB-C</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Hub USB-C')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/hdmi.jpg" class="card-img-top" alt="Hub USB-C">
+          <div class="card-body">
+            <h5 class="card-title">Cable HDMI</h5>
+            <button class="btn btn-success w-100" onclick="agregarCarrito('Cable HDMI')">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
     </section>
 
-    <section class="container mt-5" id="contacto">
+    <section class="container mt-5 mb-5" id="contacto">
+    <h2 class="mb-4">Contacto</h2>
 
-        <h2>Contacto</h2>
+    <form id="formContacto" novalidate>
 
-        <form id="formContacto">
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre *</label>
+        <input type="text" id="nombre" class="form-control" placeholder="Ingresa tu nombre">
+        <div class="text-danger" id="errNombre"></div>
+      </div>
 
-            <input type="text" id="nombre" placeholder="Nombre" class="form-control mb-2">
+      <div class="mb-3">
+        <label for="apellidos" class="form-label">Apellidos *</label>
+        <input type="text" id="apellidos" class="form-control" placeholder="Ingresa tus apellidos">
+        <div class="text-danger" id="errApellidos"></div>
+      </div>
 
-            <input type="email" id="correo" placeholder="Correo" class="form-control mb-2">
+      <div class="mb-3">
+        <label for="edad" class="form-label">Edad *</label>
+        <input type="number" id="edad" class="form-control" placeholder="Ej: 20">
+        <div class="text-danger" id="errEdad"></div>
+      </div>
 
-            <textarea id="mensaje" class="form-control mb-2"></textarea>
+      <div class="mb-3">
+        <label for="genero" class="form-label">Género *</label>
+        <select id="genero" class="form-select">
+          <option value="">-- Seleccionar --</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <div class="text-danger" id="errGenero"></div>
+      </div>
 
-            <button class="btn btn-primary" onclick="enviarFormulario()">Enviar</button>
+      <div class="mb-3">
+        <label for="direccion" class="form-label">Dirección *</label>
+        <input type="text" id="direccion" class="form-control" placeholder="Ej: Calle 10 # 5-20">
+        <div class="text-danger" id="errDireccion"></div>
+      </div>
 
-        </form>
+      <div class="mb-3">
+        <label for="telefono" class="form-label">Teléfono *</label>
+        <input type="text" id="telefono" class="form-control" placeholder="Ej: 3001234567">
+        <div class="text-danger" id="errTelefono"></div>
+      </div>
 
-    </section>
+      <div class="mb-3">
+        <label for="correo" class="form-label">Correo electrónico *</label>
+        <input type="email" id="correo" class="form-control" placeholder="ejemplo@correo.com">
+        <div class="text-danger" id="errCorreo"></div>
+      </div>
 
+      <button type="button" class="btn btn-primary" onclick="enviarFormulario()">Enviar</button>
+
+    </form>
+  </section>
+    
+
+    <div class="modal fade" id="modalCarrito" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"> Producto agregado</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="mensajeCarrito"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+    <div class="modal fade" id="modalFormulario" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Datos enviados</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="resumenFormulario"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
+</body>
 </body>
 
 </html>
